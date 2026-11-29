@@ -1,0 +1,111 @@
+{
+  "expo": {
+    "name": "VoltPuff",
+    "slug": "voltpuff",
+    "scheme": "voltpuff",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#E4D2FC"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.voltpuff.app",
+      "appleTeamId": "REPLACE_ME",
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.com.voltpuff.app"
+        ]
+      },
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "fetch",
+          "processing"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.voltpuff.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#D9C8FF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "POST_NOTIFICATIONS",
+        "VIBRATE",
+        "RECEIVE_BOOT_COMPLETED"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "backgroundColor": "#E4D2FC"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/android-icon-monochrome.png",
+          "color": "#7C4DEB"
+        }
+      ],
+      "expo-audio",
+      "expo-background-task",
+      "@bacons/apple-targets",
+      [
+        "react-native-android-widget",
+        {
+          "fonts": [
+            "./node_modules/@expo-google-fonts/fredoka/700Bold/Fredoka_700Bold.ttf",
+            "./node_modules/@expo-google-fonts/nunito/700Bold/Nunito_700Bold.ttf"
+          ],
+          "widgets": [
+            {
+              "name": "VoltPuffSmall",
+              "label": "VoltPuff · Small",
+              "description": "Your battery buddy and the battery percentage",
+              "minWidth": "110dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "previewImage": "./assets/widget-preview/small.png",
+              "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "VoltPuffMedium",
+              "label": "VoltPuff · Medium",
+              "description": "Buddy, percentage, charge bar and mood",
+              "minWidth": "250dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "previewImage": "./assets/widget-preview/medium.png",
+              "updatePeriodMillis": 1800000
+            }
+          ]
+        }
+      ],
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
